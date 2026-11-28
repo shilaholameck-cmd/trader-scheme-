@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e18">
+  <title>Trader Scheme.com | Forex Terminal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">TS</span><span>TRADER <b>SCHEME</b><small>.COM</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#markets"><span>⌁</span> Markets</a>
+        <a class="nav-item" href="#trade"><span>↗</span> Trading terminal</a>
+        <a class="nav-item" href="#positions"><span>▤</span> Positions</a>
+      </nav>
+      <div class="side-label">ACCOUNT</div>
+      <nav>
+        <a class="nav-item" href="#account"><span>◎</span> Account settings</a>
+        <a class="nav-item" href="#help"><span>?</span> Help centre</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><b>Demo workspace</b><small>Orders are simulated</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+        <div class="top-actions">
+          <span class="market-status"><i></i> MARKET WATCH</span>
+          <button class="outline-btn" id="connectBtn">Connect Deriv</button>
+          <div class="avatar">TS</div>
+        </div>
+      </header>
+
+      <section class="page" id="overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SATURDAY, NOVEMBER 28, 2026</p><h1>Trading overview</h1><p class="muted">Your markets, watchlist and demo activity in one place.</p></div>
+          <div class="demo-pill"><span></span> DEMO MODE · NOT CONNECTED</div>
+        </div>
+
+        <div class="notice"><b>Demo workspace:</b> Prices and chart data on this starter site are illustrative. Buy/Sell buttons record simulated trades only; no broker orders or real-money transactions are sent.</div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top">Demo balance <span>ⓘ</span></div><div class="stat-value" id="balance">$10,000.00</div><div class="stat-foot positive">Practice account</div></article>
+          <article class="stat-card"><div class="stat-top">Open positions <span>▤</span></div><div class="stat-value" id="openCount">0</div><div class="stat-foot muted">Simulated positions</div></article>
+          <article class="stat-card"><div class="stat-top">Today's P/L <span>↗</span></div><div class="stat-value" id="dailyPL">$0.00</div><div class="stat-foot muted">Demo performance</div></article>
+          <article class="stat-card"><div class="stat-top">Account status <span>◉</span></div><div class="stat-value status-text">Practice</div><div class="stat-foot warning">Broker not connected</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel chart-panel" id="trade">
+            <div class="panel-head"><div><p class="eyebrow">MARKET CHART</p><h2 id="chartPair">EUR/USD <span class="pair-sub">Euro / US Dollar</span></h2></div><div class="price-block"><strong id="price">1.08425</strong><span class="positive" id="change">+0.24%</span></div></div>
+            <div class="chart-toolbar"><div class="timeframes"><button class="tf active">1H</button><button class="tf">4H</button><button class="tf">1D</button><button class="tf">1W</button></div><span class="chart-caption">Illustrative chart · not live market data</span></div>
+            <div class="chart-wrap"><svg id="chart" viewBox="0 0 800 290" preserveAspectRatio="none" role="img" aria-label="Illustrative forex price chart">
+              <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#20c997" stop-opacity=".22"/><stop offset="100%" stop-color="#20c997" stop-opacity="0"/></linearGradient></defs>
+              <g class="grid-lines"><path d="M0 45H800 M0 95H800 M0 145H800 M0 195H800 M0 245H800"/></g>
+              <path class="chart-area" d="M0 220 L35 205 70 214 105 175 140 188 175 145 210 160 245 126 280 144 315 110 350 130 385 92 420 105 455 78 490 100 525 68 560 82 595 55 630 76 665 44 700 62 735 35 770 48 800 25 V290 H0Z"/>
+              <path class="chart-line" d="M0 220 L35 205 70 214 105 175 140 188 175 145 210 160 245 126 280 144 315 110 350 130 385 92 420 105 455 78 490 100 525 68 560 82 595 55 630 76 665 44 700 62 735 35 770 48 800 25"/>
+            </svg><div class="chart-ylabels"><span>1.0900</span><span>1.0875</span><span>1.0850</span><span>1.0825</span><span>1.0800</span></div></div>
+            <div class="chart-bottom"><span>Nov 28, 08:00</span><span>Nov 28, 12:00</span><span>Nov 28, 16:00</span><span>Nov 28, 20:00</span></div>
+          </section>
+
+          <section class="panel watch-panel" id="markets">
+            <div class="panel-head"><div><p class="eyebrow">YOUR LIST</p><h2>Market watch</h2></div><button class="icon-btn" title="Watchlist">＋</button></div>
+            <div class="watchlist" id="watchlist">
+              <button class="watch-row selected" data-pair="EUR/USD" data-price="1.08425" data-change="+0.24%"><span class="pair-icon blue">€</span><span class="pair-name"><b>EUR/USD</b><small>Euro / US Dollar</small></span><span class="pair-price"><b>1.08425</b><small class="positive">+0.24%</small></span></button>
+              <button class="watch-row" data-pair="GBP/USD" data-price="1.27180" data-change="+0.18%"><span class="pair-icon purple">£</span><span class="pair-name"><b>GBP/USD</b><small>British Pound / US Dollar</small></span><span class="pair-price"><b>1.27180</b><small class="positive">+0.18%</small></span></button>
+              <button class="watch-row" data-pair="USD/JPY" data-price="149.620" data-change="-0.12%"><span class="pair-icon red">¥</span><span class="pair-name"><b>USD/JPY</b><small>US Dollar / Japanese Yen</small></span><span class="pair-price"><b>149.620</b><small class="negative">-0.12%</small></span></button>
+              <button class="watch-row" data-pair="AUD/USD" data-price="0.65340" data-change="+0.09%"><span class="pair-icon gold">A</span><span class="pair-name"><b>AUD/USD</b><small>Australian Dollar / US Dollar</small></span><span class="pair-price"><b>0.65340</b><small class="positive">+0.09%</small></span></button>
+              <button class="watch-row" data-pair="USD/CHF" data-price="0.88210" data-change="-0.05%"><span class="pair-icon green">₣</span><span class="pair-name"><b>USD/CHF</b><small>US Dollar / Swiss Franc</small></span><span class="pair-price"><b>0.88210</b><small class="negative">-0.05%</small></span></button>
+            </div>
+          </section>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel order-panel">
+            <div class="panel-head"><div><p class="eyebrow">QUICK ORDER</p><h2>Place a demo trade</h2></div><span class="demo-tag">SIMULATED</span></div>
+            <div class="order-fields">
+              <label>Instrument<select id="instrument"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option></select></label>
+              <label>Trade size (lots)<input id="lots" type="number" min="0.01" max="10" step="0.01" value="0.10"></label>
+            </div>
+            <div class="order-buttons"><button class="buy-btn" id="buyBtn">↗ Buy</button><button class="sell-btn" id="sellBtn">↘ Sell</button></div>
+            <p class="form-hint" id="orderMessage">This practice ticket does not connect to a broker or execute real trades.</p>
+          </section>
+          <section class="panel positions-panel" id="positions">
+            <div class="panel-head"><div><p class="eyebrow">ACTIVITY</p><h2>Recent demo positions</h2></div><span class="muted small" id="positionLabel">0 positions</span></div>
+            <div class="table-wrap"><table><thead><tr><th>INSTRUMENT</th><th>SIDE</th><th>SIZE</th><th>STATUS</th></tr></thead><tbody id="positionsBody"><tr class="empty-row"><td colspan="4">No demo positions yet. Place a simulated trade to see it here.</td></tr></tbody></table></div>
+          </section>
+        </div>
+        <footer><span>© 2026 Trader Scheme.com</span><span>Forex learning & demo interface · Trading involves risk</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
